@@ -1,15 +1,15 @@
-# Focus Timer
+# Exam Preparation Pomodoro Timer
 
-A simple browser-based study timer built with HTML, CSS, and JavaScript. Students can choose a 25- or 50-minute session, name the subject they are studying, and keep track of completed study time for the day.
+A lightweight Pomodoro timer for students preparing for exams. It uses a 25-minute focus period followed by a 5-minute break, allowing students to study one subject at a time and track completed focus sessions.
 
 ## Features
 
-- 25-minute and 50-minute study presets
-- Start, pause, and reset controls
-- Named study subjects
-- Daily completed-session history stored in the browser
-- Responsive layout for mobile and desktop
-- Accessible controls and reduced-motion support
+- 25-minute exam focus sessions
+- 5-minute study breaks
+- Subject name for each focus session
+- Daily completed-focus tracking
+- Browser-based local storage
+- Mobile-friendly and accessible controls
 
 ## Use it locally
 
@@ -22,13 +22,10 @@ Open `index.html` in a modern browser.
 3. Set **Source** to **Deploy from a branch**.
 4. Select `main` and `/ (root)`, then save.
 
-## Planned improvements
+## How it helps exam preparation
 
-- Custom timer durations
-- Editable and searchable study history
-- Progress across different subjects
-- Optional sound notification
+A student can enter a subject such as Mathematics or Science, complete a 25-minute focus block without distractions, take a 5-minute break, and review today's focused study time.
 
 ## Privacy
 
-Session totals and subject names are stored only in your browser's local storage. Nothing is sent to a server.
+Session totals and subject names are stored only in the browser's local storage. Nothing is sent to a server.

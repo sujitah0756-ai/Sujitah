@@ -2,13 +2,14 @@ const display = document.querySelector("#display");
 const startButton = document.querySelector("#start");
 const resetButton = document.querySelector("#reset");
 const subjectInput = document.querySelector("#subject");
-const presetButtons = document.querySelectorAll(".preset");
+const modeButtons = document.querySelectorAll(".mode");
 const sessionsList = document.querySelector("#sessions");
 const todayTotal = document.querySelector("#today-total");
 
-const storageKey = "focus-study-sessions";
-let selectedMinutes = 25;
-let remainingSeconds = selectedMinutes * 60;
+const storageKey = "exam-pomodoro-sessions";
+const durations = { focus: 25 * 60, break: 5 * 60 };
+let mode = "focus";
+let remainingSeconds = durations.focus;
 let intervalId = null;
 let running = false;
 
@@ -20,7 +21,9 @@ function formatTime(seconds) {
 
 function updateDisplay() {
   display.textContent = formatTime(remainingSeconds);
-  document.title = running ? `${formatTime(remainingSeconds)} — Focus Timer` : "Focus Study Timer";
+  document.title = running
+    ? `${formatTime(remainingSeconds)} — ${mode === "focus" ? "Focus" : "Break"}`
+    : "Exam Pomodoro";
 }
 
 function stopTimer() {
@@ -40,11 +43,11 @@ function loadSessions() {
   }
 }
 
-function saveSession(minutes, subject) {
+function saveSession(subject) {
   const sessions = loadSessions();
   sessions.push({
-    minutes,
-    subject: subject.trim() || "Study session",
+    minutes: 25,
+    subject: subject.trim() || "Exam preparation",
     date: new Date().toISOString()
   });
   localStorage.setItem(storageKey, JSON.stringify(sessions));
@@ -59,7 +62,7 @@ function renderSessions() {
   todayTotal.textContent = `${total} min`;
 
   if (sessions.length === 0) {
-    sessionsList.innerHTML = '<p class="empty">No completed sessions yet.</p>';
+    sessionsList.innerHTML = '<p class="empty">No completed focus sessions yet.</p>';
     return;
   }
 
@@ -92,35 +95,42 @@ function startTimer() {
     remainingSeconds -= 1;
 
     if (remainingSeconds <= 0) {
-      remainingSeconds = 0;
-      updateDisplay();
+      if (mode === "focus") {
+        saveSession(subjectInput.value);
+        setMode("break");
+      } else {
+        setMode("focus");
+      }
       stopTimer();
-      saveSession(selectedMinutes, subjectInput.value);
-      resetTimer();
-      return;
+      updateDisplay();
+    } else {
+      updateDisplay();
     }
-
-    updateDisplay();
   }, 1000);
 }
 
-function resetTimer() {
+function setMode(nextMode) {
   stopTimer();
-  remainingSeconds = selectedMinutes * 60;
+  mode = nextMode;
+  remainingSeconds = durations[mode];
+
+  modeButtons.forforEach((button) => {
+    button.classList.toggle("active", button.dataset.mode === mode);
+  });
+
   updateDisplay();
 }
 
-presetButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    stopTimer();
-    selectedMinutes = Number(button.dataset.minutes);
-    remainingSeconds = selectedMinutes * 60;
-    updateDisplay();
-  });
+modeButtons.forEach((button) => {
+  button.addEventListener("click", () => setMode(button.dataset.mode));
+});
+
+resetButton.addEventListener("click", () => {
+  stopTimer();
+  remainingSeconds = durations[mode];
+  updateDisplay();
 });
 
 startButton.addEventListener("click", startTimer);
-resetButton.addEventListener("click", resetTimer);
-
 renderSessions();
 updateDisplay();

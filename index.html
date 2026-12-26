@@ -4,26 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17152b">
-  <title>Focus Study Timer</title>
+  <title>Exam Pomodoro</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="app">
     <header>
-      <p class="eyebrow">STUDY SPACE</p>
-      <h1>Focus Timer</h1>
+      <p class="eyebrow">EXAM PREPARATION</p>
+      <h1>Pomodoro</h1>
     </header>
 
-    <section class="timer-card" aria-label="Study timer">
+    <section class="timer-card" aria-label="Pomodoro timer">
       <label for="subject">What are you studying?</label>
       <input id="subject" type="text" maxlength="50" placeholder="e.g. Mathematics" autocomplete="off">
 
-      <div id="display" class="display" role="timer" aria-live="off">25:00</div>
-
-      <div class="presets" aria-label="Timer presets">
-        <button type="button" class="preset" data-minutes="25">25 min</button>
-        <button type="button" class="preset" data-minutes="50">50 min</button>
+      <div class="mode-tabs" aria-label="Timer mode">
+        <button type="button" class="mode active" data-mode="focus">Focus</button>
+        <button type="button" class="mode" data-mode="break">Break</button>
       </div>
+
+      <div id="display" class="display" role="timer" aria-live="off">25:00</div>
 
       <div class="controls">
         <button id="start" class="primary" type="button">Start</button>
@@ -33,11 +33,11 @@
 
     <section class="progress" aria-labelledby="progress-title">
       <div class="progress-heading">
-        <h2 id="progress-title">Today</h2>
+        <h2 id="progress-title">Today's focus</h2>
         <strong id="today-total">0 min</strong>
       </div>
       <div id="sessions" class="sessions">
-        <p class="empty">No completed sessions yet.</p>
+        <p class="empty">No completed focus sessions yet.</p>
       </div>
     </section>
   </main>
