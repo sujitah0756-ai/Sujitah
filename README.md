@@ -1,17 +1,34 @@
-# Sujitah — My First Project
+# Focus Timer
 
-A simple personal website built with HTML and CSS. It introduces me and gives me a place to share what I learn and build next.
+A simple browser-based study timer built with HTML, CSS, and JavaScript. Students can choose a 25- or 50-minute session, name the subject they are studying, and keep track of completed study time for the day.
 
-## View the website
+## Features
 
-Open `index.html` in a web browser, or publish it free with GitHub Pages:
+- 25-minute and 50-minute study presets
+- Start, pause, and reset controls
+- Named study subjects
+- Daily completed-session history stored in the browser
+- Responsive layout for mobile and desktop
+- Accessible controls and reduced-motion support
 
-1. Open this repository on GitHub and select **Settings**.
-2. Open **Pages** in the sidebar.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)`, then save.
-5. Wait a few minutes; GitHub will show the live website address on the Pages settings screen.
+## Use it locally
 
-## Make it yours
+Open `index.html` in a modern browser.
 
-Edit `index.html` to update the words and links, and `style.css` to change the colors and layout. This is an early starter project; add details about yourself only when you're comfortable sharing them publicly.
+## Publish with GitHub Pages
+
+1. Open the repository **Settings**.
+2. Open **Pages**.
+3. Set **Source** to **Deploy from a branch**.
+4. Select `main` and `/ (root)`, then save.
+
+## Planned improvements
+
+- Custom timer durations
+- Editable and searchable study history
+- Progress across different subjects
+- Optional sound notification
+
+## Privacy
+
+Session totals and subject names are stored only in your browser's local storage. Nothing is sent to a server.
