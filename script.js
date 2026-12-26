@@ -114,7 +114,7 @@ function setMode(nextMode) {
   mode = nextMode;
   remainingSeconds = durations[mode];
 
-  modeButtons.forforEach((button) => {
+  modeButtons.forEach((button) => {
     button.classList.toggle("active", button.dataset.mode === mode);
   });
 
